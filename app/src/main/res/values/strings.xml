@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Athlon</string>
+    <string name="cd_app_logo">Athlon logo</string>
+    <string name="cd_hero_banner">Mountain ridge sunrise runner</string>
+    <string name="cd_strength_banner">Minimalist strength training rack</string>
+    <string name="cd_athlete_avatar">Athlete avatar</string>
+    <string name="cd_empty_illustration">Track and strength illustration</string>
+</resources>

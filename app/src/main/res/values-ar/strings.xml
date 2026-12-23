@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">أثلون</string>
+    <string name="cd_app_logo">شعار أثلون</string>
+    <string name="cd_hero_banner">عداء عند شروق الشمس على طريق جبلي</string>
+    <string name="cd_strength_banner">منصة تدريب قوة حديثة</string>
+    <string name="cd_athlete_avatar">صورة الرياضي</string>
+    <string name="cd_empty_illustration">رسم توضيحي للمضمار والأوزان</string>
+</resources>
