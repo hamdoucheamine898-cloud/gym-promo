@@ -1,7 +1,155 @@
-Rebuild and expand the promotional landing page for "Gym App" (targeting Android / Google Play) as a single complete, self-contained HTML file (HTML + CSS + vanilla JS) with RTL Arabic support (`lang="ar" dir="rtl"`), including:
-1. A badge reading "قريباً على أندرويد".
-2. Hero headline: "ارتقِ بتمارينك اليومية إلى مستوى جديد".
-3. Short description highlighting workout logging, healthy habit tracking, and community progress.
-4. Three feature cards: "تسجيل التمارين", "تتبع العادات", and "مجتمع رياضي".
-5. A primary CTA button ("احجز نسختك الآن") that opens a clean modal to submit a name and email with an instant confirmation message.
-Use a modern dark UI, responsive layout for mobile and desktop, and output the complete code with no omissions or placeholders.
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym App — قريباً على أندرويد</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #252b38;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172033 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .hero { text-align: center; padding: 48px 16px 36px; }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 14px; }
+    .desc { color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .btn {
+      background: var(--accent);
+      color: #06210f;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .modal h3 { margin-bottom: 12px; }
+    .field { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--border); background: #0d1017; color: var(--text); }
+    .msg { color: #86efac; font-size: 0.95rem; margin-top: 10px; display: none; }
+    .row { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-secondary { background: #242b3a; color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">قريباً على أندرويد</div>
+      <h1>ارتقِ بتمارينك اليومية إلى مستوى جديد.</h1>
+      <p class="desc">
+        تطبيق Gym App يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
+      </p>
+      <button class="btn" id="openModalBtn">احجز نسختك الآن</button>
+    </section>
+
+    <section class="grid" aria-label="المزايا الرئيسية">
+      <article class="card">
+        <h2>تسجيل التمارين</h2>
+        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
+      </article>
+      <article class="card">
+        <h2>تتبع العادات</h2>
+        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك.</p>
+      </article>
+      <article class="card">
+        <h2>مجتمع رياضي</h2>
+        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">احجز نسختك الآن</h3>
+      <form id="reserveForm">
+        <input class="field" type="text" id="nameInput" placeholder="الاسم الكامل" required />
+        <input class="field" type="email" id="emailInput" placeholder="البريد الإلكتروني" required />
+        <div class="row">
+          <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
+          <button type="submit" class="btn">تأكيد الحجز</button>
+        </div>
+        <p class="msg" id="confirmMsg">تم تأكيد حجزك بنجاح! سنُعلمك فور توفر النسخة على Google Play.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const backdrop = document.getElementById("modalBackdrop");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeBtn = document.getElementById("closeModalBtn");
+    const form = document.getElementById("reserveForm");
+    const msg = document.getElementById("confirmMsg");
+
+    openBtn.addEventListener("click", () => {
+      msg.style.display = "none";
+      form.reset();
+      backdrop.classList.add("open");
+    });
+    closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.style.display = "block";
+    });
+  </script>
+</body>
+</html>
+
