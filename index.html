@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym App — قريباً على أندرويد</title>
+  <title>Gym App — قيد التطوير المبكر</title>
   <style>
     :root {
       --bg: #0b0d12;
@@ -91,8 +91,8 @@
 <body>
   <main class="container">
     <section class="hero">
-      <div class="badge">قريباً على أندرويد</div>
-      <h1>ارتقِ بتمارينك اليومية إلى مستوى جديد.</h1>
+      <div class="badge">قيد التطوير المبكر</div>
+      <h1>نحن نبني Gym App — شاركنا رأيك واحجز مكانك المبكر.</h1>
       <p class="desc">
         تطبيق Gym App يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
       </p>
@@ -125,7 +125,7 @@
           <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
           <button type="submit" class="btn" id="submitBtn">تأكيد الحجز</button>
         </div>
-        <p class="msg" id="confirmMsg">تم تأكيد حجزك بنجاح! سنُعلمك فور توفر النسخة على Google Play.</p>
+        <p class="msg" id="confirmMsg">تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.</p>
       </form>
     </div>
   </div>
@@ -162,7 +162,7 @@
         });
 
         if (res.ok) {
-          msg.textContent = "تم تأكيد حجزك بنجاح! سنُعلمك فور توفر النسخة على Google Play.";
+          msg.textContent = "تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.";
           msg.style.color = "#86efac";
           msg.style.display = "block";
           form.reset();
