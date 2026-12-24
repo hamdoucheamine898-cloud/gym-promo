@@ -16,7 +16,7 @@
       padding: 24px;
     }
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
     .hero p {
@@ -48,7 +48,14 @@
       color: #22c55e;
       border: 1px solid #22c55e;
     }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
     .card,
+    .offer-box,
     .reserve-box {
       background: #131720;
       border: 1px solid #1f2937;
@@ -56,19 +63,30 @@
       padding: 18px;
       margin-bottom: 16px;
     }
+    .offer-box {
+      border-color: #334155;
+    }
     .reserve-box {
       border-color: #22c55e;
-      margin-top: 22px;
+      margin-top: 20px;
     }
     .card h3,
+    .offer-box h3,
     .reserve-box h3 {
       margin: 0 0 10px;
       font-size: 18px;
     }
-    .card p {
+    .card p,
+    .offer-box p {
       margin: 0;
       color: #cbd5e1;
       line-height: 1.7;
+    }
+    .offer-list {
+      margin: 10px 0 0;
+      padding-right: 18px;
+      color: #cbd5e1;
+      line-height: 1.8;
     }
     .field {
       margin-bottom: 12px;
@@ -79,7 +97,8 @@
       color: #cbd5e1;
       margin-bottom: 6px;
     }
-    .reserve-box input {
+    .reserve-box input,
+    .reserve-box select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -92,7 +111,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .captcha-badge {
       background: #0b0d12;
@@ -105,8 +124,13 @@
     .captcha-row input {
       width: 140px;
     }
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .reserve-box button {
-      padding: 10px 18px;
+      padding: 11px 18px;
       border: 0;
       border-radius: 8px;
       background: #22c55e;
@@ -114,10 +138,16 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .reserve-box button.secondary-btn {
+      background: #0b0d12;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
     #reserve-msg {
       margin-top: 12px;
       font-size: 14px;
       color: #22c55e;
+      line-height: 1.7;
     }
     footer {
       margin-top: 30px;
@@ -153,7 +183,7 @@
       </div>
     </section>
 
-    <section class="features">
+    <section class="grid">
       <div class="card">
         <h3>تسجيل التمارين</h3>
         <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
@@ -168,6 +198,15 @@
       </div>
     </section>
 
+    <section class="offer-box">
+      <h3>النسخة التجريبية مقابل الحجز</h3>
+      <ul class="offer-list">
+        <li><strong>التجريبية (مجانية):</strong> تجربة التسجيل والحفظ المحلي للتمارين والعادات.</li>
+        <li><strong>الحجز المبكر:</strong> أولوية الحصول على النسخة الكاملة والخطط الجاهزة.</li>
+        <li><strong>الدفع:</strong> يتم الاتفاق على التحويل المباشر (مثل بريدي موب / CCP أو تواصل مباشر) بعد إرسال الطلب.</li>
+      </ul>
+    </section>
+
     <section id="reserve-form" class="reserve-box">
       <h3>حجز النسخة</h3>
       <form id="bookingForm">
@@ -179,12 +218,22 @@
           <label for="email">البريد الإلكتروني</label>
           <input id="email" type="email" required placeholder="أدخل بريدك الإلكتروني">
         </div>
+        <div class="field">
+          <label for="plan">الباقة المطلوبة</label>
+          <select id="plan">
+            <option value="نسخة فردية (حجز مبكر)">نسخة فردية (حجز مبكر)</option>
+            <option value="باقة مدرب / صالة رياضية">باقة مدرب / صالة رياضية</option>
+          </select>
+        </div>
         <div class="captcha-row">
           <span id="captchaQuestion" class="captcha-badge"></span>
           <input id="captchaAnswer" type="number" required placeholder="الناتج">
-          <button type="button" id="refreshCaptcha">تغيير السؤال</button>
+          <button type="button" id="refreshCaptcha" class="secondary-btn">تغيير السؤال</button>
         </div>
-        <button type="submit">تأكيد الحجز</button>
+        <div class="submit-row">
+          <button type="submit">تأكيد وإرسال الحجز</button>
+          <button type="button" id="copySummary" class="secondary-btn">نسخ ملخص الطلب</button>
+        </div>
       </form>
       <p id="reserve-msg"></p>
     </section>
@@ -208,6 +257,8 @@
 
   <script>
     let expectedAnswer = 0;
+    let lastSummary = "";
+
     const questionEl = document.getElementById("captchaQuestion");
     const answerEl = document.getElementById("captchaAnswer");
     const msgEl = document.getElementById("reserve-msg");
@@ -221,12 +272,31 @@
       answerEl.value = "";
     }
 
+    function buildSummary(name, email, plan) {
+      return "طلب حجز Gym-app\nالاسم: " + name + "\nالبريد: " + email + "\nالباقة: " + plan;
+    }
+
     document.getElementById("refreshCaptcha").addEventListener("click", generateCaptcha);
+
+    document.getElementById("copySummary").addEventListener("click", function () {
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const plan = document.getElementById("plan").value;
+      const text = lastSummary || buildSummary(name || "-", email || "-", plan);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          msgEl.style.color = "#22c55e";
+          msgEl.textContent = "تم نسخ ملخص الطلب.";
+        });
+      }
+    });
 
     formEl.addEventListener("submit", function (event) {
       event.preventDefault();
       const name = document.getElementById("fullName").value.trim();
       const email = document.getElementById("email").value.trim();
+      const plan = document.getElementById("plan").value;
       const answer = Number(answerEl.value);
 
       if (answer !== expectedAnswer) {
@@ -236,9 +306,15 @@
         return;
       }
 
+      lastSummary = buildSummary(name, email, plan);
+      const subject = encodeURIComponent("حجز Gym-app - " + name);
+      const body = encodeURIComponent(lastSummary);
+      const mailtoUrl = "mailto:hamdoucheamine898@gmail.com?subject=" + subject + "&body=" + body;
+
       msgEl.style.color = "#22c55e";
-      msgEl.textContent = "تم تسجيل طلب حجزك بنجاح يا " + name + " (" + email + ").";
-      formEl.reset();
+      msgEl.textContent = "تم التحقق. جارٍ فتح تطبيق البريد لإرسال طلبك إلى hamdoucheamine898@gmail.com...";
+
+      window.location.href = mailtoUrl;
       generateCaptcha();
     });
 
