@@ -1,255 +1,96 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="AMINE HAMDOUCHE" />
-  <title>Gym App — قيد التطوير المبكر | AMINE HAMDOUCHE</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym-app — gym-promo</title>
   <style>
-    :root {
-      --bg: #0b0d12;
-      --card: #141821;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --border: #252b38;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #172033 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0d12;
+      color: #f3f4f6;
       padding: 24px;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
     }
-    .container { max-width: 960px; margin: 0 auto; width: 100%; flex: 1; }
-    .hero { text-align: center; padding: 48px 16px 36px; }
-    .badge {
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero p {
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .btn-primary {
       display: inline-block;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 14px; }
-    .desc { color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 1.05rem; }
-    .btn {
-      background: var(--accent);
-      color: #06210f;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 1rem;
+      margin: 16px 0 28px;
+      padding: 12px 22px;
+      background: #22c55e;
+      color: #052e16;
       font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.7; cursor: not-allowed; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
+      text-decoration: none;
+      border-radius: 10px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .footer {
-      max-width: 960px;
-      width: 100%;
-      margin: 44px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.92rem;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: center;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-    }
-    .footer a { color: #86efac; text-decoration: none; }
-    .footer a:hover { text-decoration: underline; }
-    .copyright { font-size: 0.85rem; color: #6e7787; margin-top: 4px; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
+      background: #131720;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
       padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-    .modal h3 { margin-bottom: 12px; }
-    .field { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--border); background: #0d1017; color: var(--text); }
-    .robot-check {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0d1017;
-      font-size: 0.95rem;
-      cursor: pointer;
     }
-    .robot-check input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
+    footer {
+      margin-top: 28px;
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.8;
     }
-    .msg { color: #86efac; font-size: 0.95rem; margin-top: 10px; display: none; }
-    .row { display: flex; gap: 10px; justify-content: flex-end; }
-    .btn-secondary { background: #242b3a; color: var(--text); }
+    footer a {
+      color: #22c55e;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="hero">
-      <div class="badge">قيد التطوير المبكر</div>
-      <h1>نحن نبني Gym App — شاركنا رأيك واحجز مكانك المبكر.</h1>
-      <p class="desc">
-        تطبيق Gym App يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
+      <p>
+        تطبيق يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة[span_1](start_span)[span_1](end_span).
       </p>
-      <button class="btn" id="openModalBtn">احجز نسختك الآن</button>
+
+      <!-- زر الدخول المباشر إلى النسخة التجريبية للتطبيق -->
+      <a
+        href="https://hamdoucheamine898-cloud.github.io/Gym-app./"
+        class="btn-primary"
+        rel="noopener noreferrer"
+      >
+        احجز نسختك الآن
+      </a>
     </section>
 
-    <section class="grid" aria-label="المزايا الرئيسية">
-      <article class="card">
-        <h2>تسجيل التمارين</h2>
-        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
-      </article>
-      <article class="card">
-        <h2>تتبع العادات</h2>
-        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك.</p>
-      </article>
-      <article class="card">
-        <h2>مجتمع رياضي</h2>
-        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
-      </article>
+    <section class="features">
+      <div class="card">
+        <h3>تسجيل التمارين</h3>
+        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع[span_2](start_span)[span_2](end_span).</p>
+      </div>
+      <div class="card">
+        <h3>تتبع العادات</h3>
+        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك[span_3](start_span)[span_3](end_span).</p>
+      </div>
+      <div class="card">
+        <h3>مجتمع رياضي</h3>
+        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف[span_4](start_span)[span_4](end_span).</p>
+      </div>
     </section>
+
+    <footer>
+      <div>AMINE HAMDOUCHE — المالك الرسمي للموقع والمطور له[span_5](start_span)[span_5](end_span)</div>
+      <div>تسكريوت، الجزائر[span_6](start_span)[span_6](end_span)</div>
+      <div>
+        <a href="https://hamdoucheamine898-cloud.github.io/Gym-app./" rel="noopener noreferrer">النسخة التجريبية</a>
+        ·
+        <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>[span_7](start_span)[span_7](end_span)
+      </div>
+      <div>AMINE HAMDOUCHE 2026 © جميع الحقوق محفوظة[span_8](start_span)[span_8](end_span).</div>
+    </footer>
   </main>
-
-  <footer class="footer">
-    <div>
-      <strong>AMINE HAMDOUCHE</strong> — المالك الرسمي للموقع والمطور له · تسكريوت، الجزائر
-    </div>
-    <div class="footer-links">
-      <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
-      <span>·</span>
-      <a href="https://www.facebook.com/profile.php?id=61570158361907" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <span>·</span>
-      <a href="https://instagram.com/Just.me.amine" target="_blank" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
-      <span>·</span>
-      <a href="https://github.com/hamdoucheamine898-cloud/gym-promo" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-    <div class="copyright">
-      © 2026 AMINE HAMDOUCHE. جميع الحقوق محفوظة.
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h3 id="modalTitle">احجز نسختك الآن</h3>
-      <form id="reserveForm" action="https://formspree.io/f/xaejlzop" method="POST">
-        <input class="field" type="text" id="nameInput" name="name" placeholder="الاسم الكامل" required />
-        <input class="field" type="email" id="emailInput" name="email" placeholder="البريد الإلكتروني" required />
-
-        <!-- حقل مخفي لصيد الروبوتات (لا يراه المستخدم) -->
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
-
-        <!-- خيار التحقق الظاهر للمستخدم -->
-        <label class="robot-check" for="notRobotCheck">
-          <input type="checkbox" id="notRobotCheck" required />
-          <span>أنا لست روبوتاً</span>
-        </label>
-
-        <div class="row">
-          <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
-          <button type="submit" class="btn" id="submitBtn">تأكيد الحجز</button>
-        </div>
-        <p class="msg" id="confirmMsg">تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.</p>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const backdrop = document.getElementById("modalBackdrop");
-    const openBtn = document.getElementById("openModalBtn");
-    const closeBtn = document.getElementById("closeModalBtn");
-    const form = document.getElementById("reserveForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const msg = document.getElementById("confirmMsg");
-
-    openBtn.addEventListener("click", () => {
-      msg.style.display = "none";
-      msg.style.color = "#86efac";
-      form.reset();
-      backdrop.classList.add("open");
-    });
-    closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("open");
-    });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري الإرسال...";
-
-      try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        });
-
-        if (res.ok) {
-          msg.textContent = "تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.";
-          msg.style.color = "#86efac";
-          msg.style.display = "block";
-          form.reset();
-        } else {
-          throw new Error("فشل الإرسال");
-        }
-      } catch {
-        msg.textContent = "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.";
-        msg.style.color = "#f87171";
-        msg.style.display = "block";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "تأكيد الحجز";
-      }
-    });
-  </script>
 </body>
 </html>
