@@ -48,6 +48,7 @@
       cursor: pointer;
     }
     .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.7; cursor: not-allowed; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -117,12 +118,12 @@
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h3 id="modalTitle">احجز نسختك الآن</h3>
-      <form id="reserveForm">
-        <input class="field" type="text" id="nameInput" placeholder="الاسم الكامل" required />
-        <input class="field" type="email" id="emailInput" placeholder="البريد الإلكتروني" required />
+      <form id="reserveForm" action="https://formspree.io/f/xaejlzop" method="POST">
+        <input class="field" type="text" id="nameInput" name="name" placeholder="الاسم الكامل" required />
+        <input class="field" type="email" id="emailInput" name="email" placeholder="البريد الإلكتروني" required />
         <div class="row">
           <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
-          <button type="submit" class="btn">تأكيد الحجز</button>
+          <button type="submit" class="btn" id="submitBtn">تأكيد الحجز</button>
         </div>
         <p class="msg" id="confirmMsg">تم تأكيد حجزك بنجاح! سنُعلمك فور توفر النسخة على Google Play.</p>
       </form>
@@ -134,10 +135,12 @@
     const openBtn = document.getElementById("openModalBtn");
     const closeBtn = document.getElementById("closeModalBtn");
     const form = document.getElementById("reserveForm");
+    const submitBtn = document.getElementById("submitBtn");
     const msg = document.getElementById("confirmMsg");
 
     openBtn.addEventListener("click", () => {
       msg.style.display = "none";
+      msg.style.color = "#86efac";
       form.reset();
       backdrop.classList.add("open");
     });
@@ -145,11 +148,36 @@
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) backdrop.classList.remove("open");
     });
-    form.addEventListener("submit", (e) => {
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      msg.style.display = "block";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (res.ok) {
+          msg.textContent = "تم تأكيد حجزك بنجاح! سنُعلمك فور توفر النسخة على Google Play.";
+          msg.style.color = "#86efac";
+          msg.style.display = "block";
+          form.reset();
+        } else {
+          throw new Error("فشل الإرسال");
+        }
+      } catch {
+        msg.textContent = "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.";
+        msg.style.color = "#f87171";
+        msg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد الحجز";
+      }
     });
   </script>
 </body>
 </html>
-
