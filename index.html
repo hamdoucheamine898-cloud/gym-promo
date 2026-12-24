@@ -63,6 +63,33 @@
       color: #cbd5e1;
       line-height: 1.7;
     }
+    .reserve-box {
+      background: #131720;
+      border: 1px solid #22c55e;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .reserve-box input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0b0d12;
+      color: #f3f4f6;
+    }
+    .reserve-box button {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
     footer {
       margin-top: 30px;
       padding-top: 18px;
@@ -83,17 +110,11 @@
   <main class="container">
     <section class="hero">
       <p>
-        تطبيق Gym-app يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
+        تطبيق Gym-app يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
       </p>
 
       <div class="actions">
-        <a
-          href="https://hamdoucheamine898-cloud.github.io/Gym-app./"
-          class="btn-primary"
-          rel="noopener noreferrer"
-        >
-          احجز نسختك الآن
-        </a>
+        <a href="#reserve-form" class="btn-primary">احجز نسختك الآن</a>
         <a
           href="https://hamdoucheamine898-cloud.github.io/Gym-app./"
           class="btn-secondary"
@@ -107,32 +128,41 @@
     <section class="features">
       <div class="card">
         <h3>تسجيل التمارين</h3>
-        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
+        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).</p>
       </div>
       <div class="card">
         <h3>تتبع العادات</h3>
-        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك.</p>
+        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span).</p>
       </div>
       <div class="card">
         <h3>مجتمع رياضي</h3>
-        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
+        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).</p>
       </div>
     </section>
 
+    <section id="reserve-form" class="reserve-box">
+      <h3>حجز النسخة</h3>
+      <form onsubmit="event.preventDefault(); document.getElementById('reserve-msg').textContent = 'تم تسجيل طلب حجزك بنجاح.';">
+        <input type="email" required placeholder="أدخل بريدك الإلكتروني">
+        <button type="submit">تأكيد الحجز</button>
+      </form>
+      <p id="reserve-msg"></p>
+    </section>
+
     <footer>
-      <div>AMINE HAMDOUCHE — المالك الرسمي للموقع والمطور له</div>
-      <div>تسكريوت، الجزائر</div>
+      <div>AMINE HAMDOUCHE — المالك الرسمي للموقع والمطور له[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span)</div>
+      <div>تسكريوت، الجزائر[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span)</div>
       <div>
         <a href="https://facebook.com" rel="noopener noreferrer">Facebook</a>
         ·
-        <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
+        <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span)[span_21](start_span)[span_21](end_span)
       </div>
       <div>
         <a href="https://github.com/hamdoucheamine898-cloud" rel="noopener noreferrer">GitHub</a>
         ·
         <a href="https://instagram.com/Just.me.amine" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
       </div>
-      <div>AMINE HAMDOUCHE 2026 © جميع الحقوق محفوظة.</div>
+      <div>AMINE HAMDOUCHE 2026 © جميع الحقوق محفوظة[span_22](start_span)[span_22](end_span)[span_23](start_span)[span_23](end_span)[span_24](start_span)[span_24](end_span).</div>
     </footer>
   </main>
 </body>
