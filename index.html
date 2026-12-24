@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym App — قيد التطوير المبكر</title>
+  <meta name="author" content="AMINE HAMDOUCHE" />
+  <title>Gym App — قيد التطوير المبكر | AMINE HAMDOUCHE</title>
   <style>
     :root {
       --bg: #0b0d12;
@@ -22,8 +23,10 @@
       min-height: 100vh;
       padding: 24px;
       line-height: 1.6;
+      display: flex;
+      flex-direction: column;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; width: 100%; flex: 1; }
     .hero { text-align: center; padding: 48px 16px 36px; }
     .badge {
       display: inline-block;
@@ -63,6 +66,29 @@
     }
     .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
+    .footer {
+      max-width: 960px;
+      width: 100%;
+      margin: 44px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+    .footer a { color: #86efac; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .copyright { font-size: 0.85rem; color: #6e7787; margin-top: 4px; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -133,13 +159,29 @@
     </section>
   </main>
 
+  <footer class="footer">
+    <div>
+      <strong>AMINE HAMDOUCHE</strong> — المالك الرسمي للموقع والمطور له · تسكريوت، الجزائر
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
+      <span>·</span>
+      <a href="https://instagram.com/Just.me.amine" target="_blank" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
+      <span>·</span>
+      <a href="https://github.com/hamdoucheamine898-cloud/gym-promo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <div class="copyright">
+      © 2026 AMINE HAMDOUCHE. جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h3 id="modalTitle">احجز نسختك الآن</h3>
       <form id="reserveForm" action="https://formspree.io/f/xaejlzop" method="POST">
         <input class="field" type="text" id="nameInput" name="name" placeholder="الاسم الكامل" required />
         <input class="field" type="email" id="emailInput" name="email" placeholder="البريد الإلكتروني" required />
-        
+
         <!-- حقل مخفي لصيد الروبوتات (لا يراه المستخدم) -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -190,22 +232,4 @@
         });
 
         if (res.ok) {
-          msg.textContent = "تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.";
-          msg.style.color = "#86efac";
-          msg.style.display = "block";
-          form.reset();
-        } else {
-          throw new Error("فشل الإرسال");
-        }
-      } catch {
-        msg.textContent = "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.";
-        msg.style.color = "#f87171";
-        msg.style.display = "block";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "تأكيد الحجز";
-      }
-    });
-  </script>
-</body>
-</html>
+          msg.textContent = "تم تسجيلك في
