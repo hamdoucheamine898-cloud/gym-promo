@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gym-app — gym-promo</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
@@ -17,7 +20,7 @@
       margin: 0 auto;
     }
     .hero p {
-      line-height: 1.7;
+      line-height: 1.8;
       color: #cbd5e1;
       text-align: center;
     }
@@ -26,52 +29,46 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin: 18px 0 28px;
+      margin: 20px 0 28px;
     }
-    .btn-primary {
-      display: inline-block;
-      padding: 12px 22px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 10px;
-    }
+    .btn-primary,
     .btn-secondary {
       display: inline-block;
       padding: 12px 22px;
-      background: #131720;
-      color: #22c55e;
       font-weight: 700;
       text-decoration: none;
       border-radius: 10px;
+    }
+    .btn-primary {
+      background: #22c55e;
+      color: #052e16;
+    }
+    .btn-secondary {
+      background: #131720;
+      color: #22c55e;
       border: 1px solid #22c55e;
     }
-    .card {
+    .card,
+    .reserve-box {
       background: #131720;
       border: 1px solid #1f2937;
       border-radius: 12px;
       padding: 18px;
       margin-bottom: 16px;
     }
-    .card h3 {
-      margin: 0 0 8px;
+    .reserve-box {
+      border-color: #22c55e;
+      margin-top: 22px;
+    }
+    .card h3,
+    .reserve-box h3 {
+      margin: 0 0 10px;
       font-size: 18px;
     }
     .card p {
       margin: 0;
       color: #cbd5e1;
       line-height: 1.7;
-    }
-    .reserve-box {
-      background: #131720;
-      border: 1px solid #22c55e;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 20px 0;
-    }
-    .reserve-box h3 {
-      margin: 0 0 12px;
     }
     .field {
       margin-bottom: 12px;
@@ -84,7 +81,6 @@
     }
     .reserve-box input {
       width: 100%;
-      box-sizing: border-box;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #334155;
@@ -94,9 +90,9 @@
     .captcha-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 12px;
-      flex-wrap: wrap;
     }
     .captcha-badge {
       background: #0b0d12;
@@ -113,4 +109,140 @@
       padding: 10px 18px;
       border: 0;
       border-radius: 8px;
-      background: #
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #reserve-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #22c55e;
+    }
+    footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid #1f2937;
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.9;
+      text-align: center;
+    }
+    footer a {
+      color: #22c55e;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p>
+        تطبيق Gym-app يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
+      </p>
+      <div class="actions">
+        <a href="#reserve-form" class="btn-primary">احجز نسختك الآن</a>
+        <a
+          href="https://hamdoucheamine898-cloud.github.io/Gym-app./"
+          class="btn-secondary"
+          rel="noopener noreferrer"
+        >
+          النسخة التجريبية
+        </a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3>تسجيل التمارين</h3>
+        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
+      </div>
+      <div class="card">
+        <h3>تتبع العادات</h3>
+        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك.</p>
+      </div>
+      <div class="card">
+        <h3>مجتمع رياضي</h3>
+        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
+      </div>
+    </section>
+
+    <section id="reserve-form" class="reserve-box">
+      <h3>حجز النسخة</h3>
+      <form id="bookingForm">
+        <div class="field">
+          <label for="fullName">الاسم الكامل</label>
+          <input id="fullName" type="text" required placeholder="أدخل اسمك">
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" required placeholder="أدخل بريدك الإلكتروني">
+        </div>
+        <div class="captcha-row">
+          <span id="captchaQuestion" class="captcha-badge"></span>
+          <input id="captchaAnswer" type="number" required placeholder="الناتج">
+          <button type="button" id="refreshCaptcha">تغيير السؤال</button>
+        </div>
+        <button type="submit">تأكيد الحجز</button>
+      </form>
+      <p id="reserve-msg"></p>
+    </section>
+
+    <footer>
+      <div>AMINE HAMDOUCHE — المالك الرسمي للموقع والمطور له</div>
+      <div>تسكريوت، الجزائر</div>
+      <div>
+        <a href="https://facebook.com" rel="noopener noreferrer">Facebook</a>
+        ·
+        <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
+      </div>
+      <div>
+        <a href="https://github.com/hamdoucheamine898-cloud" rel="noopener noreferrer">GitHub</a>
+        ·
+        <a href="https://instagram.com/Just.me.amine" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
+      </div>
+      <div>AMINE HAMDOUCHE 2026 © جميع الحقوق محفوظة.</div>
+    </footer>
+  </main>
+
+  <script>
+    let expectedAnswer = 0;
+    const questionEl = document.getElementById("captchaQuestion");
+    const answerEl = document.getElementById("captchaAnswer");
+    const msgEl = document.getElementById("reserve-msg");
+    const formEl = document.getElementById("bookingForm");
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      expectedAnswer = a + b;
+      questionEl.textContent = "تأكيد الروبوت: " + a + " + " + b + " = ?";
+      answerEl.value = "";
+    }
+
+    document.getElementById("refreshCaptcha").addEventListener("click", generateCaptcha);
+
+    formEl.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const answer = Number(answerEl.value);
+
+      if (answer !== expectedAnswer) {
+        msgEl.style.color = "#f87171";
+        msgEl.textContent = "تحقق الروبوت غير صحيح، حاول مرة أخرى.";
+        generateCaptcha();
+        return;
+      }
+
+      msgEl.style.color = "#22c55e";
+      msgEl.textContent = "تم تسجيل طلب حجزك بنجاح يا " + name + " (" + email + ").";
+      formEl.reset();
+      generateCaptcha();
+    });
+
+    generateCaptcha();
+  </script>
+</body>
+</html>
