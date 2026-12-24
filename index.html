@@ -166,6 +166,8 @@
     <div class="footer-links">
       <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
       <span>·</span>
+      <a href="https://www.facebook.com/profile.php?id=61570158361907" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <span>·</span>
       <a href="https://instagram.com/Just.me.amine" target="_blank" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
       <span>·</span>
       <a href="https://github.com/hamdoucheamine898-cloud/gym-promo" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -232,4 +234,22 @@
         });
 
         if (res.ok) {
-          msg.textContent = "تم تسجيلك في
+          msg.textContent = "تم تسجيلك في قائمة الانتظار! سنُعلمك عندما تصبح النسخة التجريبية جاهزة.";
+          msg.style.color = "#86efac";
+          msg.style.display = "block";
+          form.reset();
+        } else {
+          throw new Error("فشل الإرسال");
+        }
+      } catch {
+        msg.textContent = "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.";
+        msg.style.color = "#f87171";
+        msg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد الحجز";
+      }
+    });
+  </script>
+</body>
+</html>
