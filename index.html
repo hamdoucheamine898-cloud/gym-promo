@@ -83,6 +83,24 @@
     }
     .modal h3 { margin-bottom: 12px; }
     .field { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--border); background: #0d1017; color: var(--text); }
+    .robot-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1017;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .robot-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
     .msg { color: #86efac; font-size: 0.95rem; margin-top: 10px; display: none; }
     .row { display: flex; gap: 10px; justify-content: flex-end; }
     .btn-secondary { background: #242b3a; color: var(--text); }
@@ -121,6 +139,16 @@
       <form id="reserveForm" action="https://formspree.io/f/xaejlzop" method="POST">
         <input class="field" type="text" id="nameInput" name="name" placeholder="الاسم الكامل" required />
         <input class="field" type="email" id="emailInput" name="email" placeholder="البريد الإلكتروني" required />
+        
+        <!-- حقل مخفي لصيد الروبوتات (لا يراه المستخدم) -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- خيار التحقق الظاهر للمستخدم -->
+        <label class="robot-check" for="notRobotCheck">
+          <input type="checkbox" id="notRobotCheck" required />
+          <span>أنا لست روبوتاً</span>
+        </label>
+
         <div class="row">
           <button type="button" class="btn btn-secondary" id="closeModalBtn">إلغاء</button>
           <button type="submit" class="btn" id="submitBtn">تأكيد الحجز</button>
