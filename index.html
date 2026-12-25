@@ -1,324 +1,100 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gym-app — gym-promo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym-app — Promo v2</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #070b08;
+      --card: rgba(18, 28, 21, 0.72);
+      --border: rgba(52, 211, 153, 0.22);
+      --accent: #22c55e;
+      --text: #f3f6f4;
+      --muted: #9fb0a5;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0d12;
-      color: #f3f4f6;
-      padding: 24px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34, 197, 94, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      padding: 24px 16px 60px;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .hero p {
-      line-height: 1.8;
-      color: #cbd5e1;
-      text-align: center;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin: 20px 0 28px;
-    }
-    .btn-primary,
-    .btn-secondary {
-      display: inline-block;
-      padding: 12px 22px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 10px;
-    }
-    .btn-primary {
-      background: #22c55e;
-      color: #052e16;
-    }
-    .btn-secondary {
-      background: #131720;
-      color: #22c55e;
-      border: 1px solid #22c55e;
-    }
-    .grid {
+    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 26px 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
     }
-    .card,
-    .offer-box,
-    .reserve-box {
-      background: #131720;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
+    .badge {
+      display: inline-flex; width: fit-content;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16); color: #86efac;
+      font-size: 13px; border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    h1 { font-size: 30px; letter-spacing: -0.5px; }
+    p { color: var(--muted); line-height: 1.7; font-size: 15px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn {
+      text-decoration: none; padding: 13px 18px; border-radius: 14px;
+      font-weight: 700; font-size: 15px; border: 1px solid var(--border);
+      color: var(--text); background: rgba(255,255,255,0.04);
+    }
+    .btn.primary { background: var(--accent); color: #052e16; border-color: transparent; }
+    .grid { display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
       padding: 18px;
-      margin-bottom: 16px;
+      display: grid;
+      gap: 6px;
     }
-    .offer-box {
-      border-color: #334155;
-    }
-    .reserve-box {
-      border-color: #22c55e;
-      margin-top: 20px;
-    }
-    .card h3,
-    .offer-box h3,
-    .reserve-box h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
-    .card p,
-    .offer-box p {
-      margin: 0;
-      color: #cbd5e1;
-      line-height: 1.7;
-    }
-    .offer-list {
-      margin: 10px 0 0;
-      padding-right: 18px;
-      color: #cbd5e1;
-      line-height: 1.8;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-    .reserve-box input,
-    .reserve-box select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b0d12;
-      color: #f3f4f6;
-    }
-    .captcha-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .captcha-badge {
-      background: #0b0d12;
-      border: 1px solid #334155;
-      color: #22c55e;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 8px;
-    }
-    .captcha-row input {
-      width: 140px;
-    }
-    .submit-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .reserve-box button {
-      padding: 11px 18px;
-      border: 0;
-      border-radius: 8px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .reserve-box button.secondary-btn {
-      background: #0b0d12;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-    }
-    #reserve-msg {
-      margin-top: 12px;
-      font-size: 14px;
-      color: #22c55e;
-      line-height: 1.7;
-    }
-    footer {
-      margin-top: 30px;
-      padding-top: 18px;
-      border-top: 1px solid #1f2937;
-      font-size: 14px;
-      color: #94a3b8;
-      line-height: 1.9;
-      text-align: center;
-    }
-    footer a {
-      color: #22c55e;
-      text-decoration: none;
-      margin: 0 6px;
-    }
+    .card h2 { font-size: 18px; color: #dcfce7; }
+    .price-list { display: grid; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
-  <main class="container">
+  <main class="wrap">
     <section class="hero">
-      <p>
-        تطبيق Gym-app يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة.
-      </p>
+      <span class="badge">Gym-app • Promo v2</span>
+      <h1>تطبيق Gym-app</h1>
+      <p>يجمع بين تسجيل التمارين بدقة، وتتبع العادات الصحية، ومتابعة تقدمك مع المجتمع الرياضي في تجربة سريعة وسهلة[span_5](start_span)[span_5](end_span).</p>
       <div class="actions">
-        <a href="#reserve-form" class="btn-primary">احجز نسختك الآن</a>
-        <a
-          href="https://hamdoucheamine898-cloud.github.io/Gym-app./"
-          class="btn-secondary"
-          rel="noopener noreferrer"
-        >
-          النسخة التجريبية
-        </a>
+        <a class="btn primary" href="#booking">احجز نسختك الآن[span_6](start_span)[span_6](end_span)</a>
+        <a class="btn" href="https://hamdoucheamine898-cloud.github.io/Gym-app./" target="_blank" rel="noopener">النسخة التجريبية[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)</a>
       </div>
     </section>
 
     <section class="grid">
-      <div class="card">
-        <h3>تسجيل التمارين</h3>
-        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع.</p>
-      </div>
-      <div class="card">
-        <h3>تتبع العادات</h3>
-        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك.</p>
-      </div>
-      <div class="card">
-        <h3>مجتمع رياضي</h3>
-        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
-      </div>
+      <article class="card">
+        <h2>تسجيل التمارين[span_9](start_span)[span_9](end_span)</h2>
+        <p>دوّن الجلسات والأوزان والتكرارات خطوة بخطوة وراقب تطور قوتك أسبوعاً بعد أسبوع[span_10](start_span)[span_10](end_span).</p>
+      </article>
+      <article class="card">
+        <h2>تتبع العادات[span_11](start_span)[span_11](end_span)</h2>
+        <p>ابنِ التزاماً يومياً بالنوم والماء والتغذية مع تنبيهات ذكية تحافظ على استمراريتك[span_12](start_span)[span_12](end_span).</p>
+      </article>
+      <article class="card">
+        <h2>مجتمع رياضي[span_13](start_span)[span_13](end_span)</h2>
+        <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف[span_14](start_span)[span_14](end_span).</p>
+      </article>
+      <article class="card" id="booking">
+        <h2>النسخة التجريبية مقابل الحجز[span_15](start_span)[span_15](end_span)</h2>
+        <div class="price-list">
+          <div>• النسخة التجريبية (مجانية): تجربة التسجيل والحفظ المحلي[span_16](start_span)[span_16](end_span).</div>
+          <div>• الحجز المبكر: أولوية الوصول للتحديثات الكاملة والمزايا الإضافية.</div>
+        </div>
+      </article>
     </section>
-
-    <section class="offer-box">
-      <h3>النسخة التجريبية مقابل الحجز</h3>
-      <ul class="offer-list">
-        <li><strong>التجريبية (مجانية):</strong> تجربة التسجيل والحفظ المحلي للتمارين والعادات.</li>
-        <li><strong>الحجز المبكر:</strong> أولوية الحصول على النسخة الكاملة والخطط الجاهزة.</li>
-        <li><strong>الدفع:</strong> يتم الاتفاق على التحويل المباشر (مثل بريدي موب / CCP أو تواصل مباشر) بعد إرسال الطلب.</li>
-      </ul>
-    </section>
-
-    <section id="reserve-form" class="reserve-box">
-      <h3>حجز النسخة</h3>
-      <form id="bookingForm">
-        <div class="field">
-          <label for="fullName">الاسم الكامل</label>
-          <input id="fullName" type="text" required placeholder="أدخل اسمك">
-        </div>
-        <div class="field">
-          <label for="email">البريد الإلكتروني</label>
-          <input id="email" type="email" required placeholder="أدخل بريدك الإلكتروني">
-        </div>
-        <div class="field">
-          <label for="plan">الباقة المطلوبة</label>
-          <select id="plan">
-            <option value="نسخة فردية (حجز مبكر)">نسخة فردية (حجز مبكر)</option>
-            <option value="باقة مدرب / صالة رياضية">باقة مدرب / صالة رياضية</option>
-          </select>
-        </div>
-        <div class="captcha-row">
-          <span id="captchaQuestion" class="captcha-badge"></span>
-          <input id="captchaAnswer" type="number" required placeholder="الناتج">
-          <button type="button" id="refreshCaptcha" class="secondary-btn">تغيير السؤال</button>
-        </div>
-        <div class="submit-row">
-          <button type="submit">تأكيد وإرسال الحجز</button>
-          <button type="button" id="copySummary" class="secondary-btn">نسخ ملخص الطلب</button>
-        </div>
-      </form>
-      <p id="reserve-msg"></p>
-    </section>
-
-    <footer>
-      <div>AMINE HAMDOUCHE — المالك الرسمي للموقع والمطور له</div>
-      <div>تسكريوت، الجزائر</div>
-      <div>
-        <a href="https://facebook.com" rel="noopener noreferrer">Facebook</a>
-        ·
-        <a href="mailto:hamdoucheamine898@gmail.com">hamdoucheamine898@gmail.com</a>
-      </div>
-      <div>
-        <a href="https://github.com/hamdoucheamine898-cloud" rel="noopener noreferrer">GitHub</a>
-        ·
-        <a href="https://instagram.com/Just.me.amine" rel="noopener noreferrer">Instagram: @Just.me.amine</a>
-      </div>
-      <div>AMINE HAMDOUCHE 2026 © جميع الحقوق محفوظة.</div>
-    </footer>
   </main>
-
-  <script>
-    let expectedAnswer = 0;
-    let lastSummary = "";
-
-    const questionEl = document.getElementById("captchaQuestion");
-    const answerEl = document.getElementById("captchaAnswer");
-    const msgEl = document.getElementById("reserve-msg");
-    const formEl = document.getElementById("bookingForm");
-
-    function generateCaptcha() {
-      const a = Math.floor(Math.random() * 8) + 2;
-      const b = Math.floor(Math.random() * 8) + 1;
-      expectedAnswer = a + b;
-      questionEl.textContent = "تأكيد الروبوت: " + a + " + " + b + " = ?";
-      answerEl.value = "";
-    }
-
-    function buildSummary(name, email, plan) {
-      return "طلب حجز Gym-app\nالاسم: " + name + "\nالبريد: " + email + "\nالباقة: " + plan;
-    }
-
-    document.getElementById("refreshCaptcha").addEventListener("click", generateCaptcha);
-
-    document.getElementById("copySummary").addEventListener("click", function () {
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const plan = document.getElementById("plan").value;
-      const text = lastSummary || buildSummary(name || "-", email || "-", plan);
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          msgEl.style.color = "#22c55e";
-          msgEl.textContent = "تم نسخ ملخص الطلب.";
-        });
-      }
-    });
-
-    formEl.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const plan = document.getElementById("plan").value;
-      const answer = Number(answerEl.value);
-
-      if (answer !== expectedAnswer) {
-        msgEl.style.color = "#f87171";
-        msgEl.textContent = "تحقق الروبوت غير صحيح، حاول مرة أخرى.";
-        generateCaptcha();
-        return;
-      }
-
-      lastSummary = buildSummary(name, email, plan);
-      const subject = encodeURIComponent("حجز Gym-app - " + name);
-      const body = encodeURIComponent(lastSummary);
-      const mailtoUrl = "mailto:hamdoucheamine898@gmail.com?subject=" + subject + "&body=" + body;
-
-      msgEl.style.color = "#22c55e";
-      msgEl.textContent = "تم التحقق. جارٍ فتح تطبيق البريد لإرسال طلبك إلى hamdoucheamine898@gmail.com...";
-
-      window.location.href = mailtoUrl;
-      generateCaptcha();
-    });
-
-    generateCaptcha();
-  </script>
 </body>
 </html>
