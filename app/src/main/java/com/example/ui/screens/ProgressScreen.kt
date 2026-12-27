@@ -94,12 +94,11 @@ fun ProgressScreen(
         cal.set(Calendar.MINUTE, 0)
         cal.set(Calendar.SECOND, 0)
         cal.set(Calendar.MILLISECOND, 0)
-        val todayStart = cal.timeInMillis
-        val dayMs = TimeUnit.DAYS.toMillis(1)
 
         (6 downTo 0).map { offset ->
-            val start = todayStart - offset * dayMs
-            val end = start + dayMs
+            val dayStartCal = (cal.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -offset) }
+            val start = dayStartCal.timeInMillis
+            val end = (dayStartCal.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
             val label = labelFmt.format(Date(start))
             val matching = activities.filter { it.activity.startTimeMs in start until end }
             val value = if (selectedMetric == OutputMetric.TIME) {

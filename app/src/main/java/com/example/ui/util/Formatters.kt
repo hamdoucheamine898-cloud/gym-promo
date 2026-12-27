@@ -140,14 +140,17 @@ object AthlonFormatters {
 
     fun formatRelativeDate(timeMs: Long, strings: AthlonStrings): String {
         val now = Calendar.getInstance()
+        val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
         val target = Calendar.getInstance().apply { timeInMillis = timeMs }
-        val sameYear = now.get(Calendar.YEAR) == target.get(Calendar.YEAR)
-        val dayDiff = now.get(Calendar.DAY_OF_YEAR) - target.get(Calendar.DAY_OF_YEAR)
+        val isToday = now.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+            now.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)
+        val isYesterday = yesterday.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+            yesterday.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)
         val locale = if (strings.isArabic) Locale("ar") else Locale.ENGLISH
         val timeFmt = SimpleDateFormat("h:mm a", locale).format(Date(timeMs))
         return when {
-            sameYear && dayDiff == 0 -> "${strings.todayLabel} • $timeFmt"
-            sameYear && dayDiff == 1 -> "${strings.yesterdayLabel} • $timeFmt"
+            isToday -> "${strings.todayLabel} • $timeFmt"
+            isYesterday -> "${strings.yesterdayLabel} • $timeFmt"
             else -> SimpleDateFormat("MMM d • h:mm a", locale).format(Date(timeMs))
         }
     }

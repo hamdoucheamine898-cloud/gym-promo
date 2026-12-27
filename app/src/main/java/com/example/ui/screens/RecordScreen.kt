@@ -93,6 +93,7 @@ import com.example.ui.theme.BlazeOrange
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.SportStrengthColor
 import com.example.ui.util.AthlonFormatters
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -712,7 +713,8 @@ private fun ActiveExerciseCard(
                         Text(
                             text = "${set.reps}r",
                             style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
-                            modifier = Modifier.width(28.dp),
+                            maxLines = 1,
+                            modifier = Modifier.widthIn(min = 32.dp),
                             textAlign = TextAlign.Center
                         )
                         IconButton(onClick = { onUpdateSet(set.id, set.weightKg, set.reps + 1) }) {
@@ -816,7 +818,7 @@ private fun SaveActivityDialog(
         )
     }
     val initialDistDisplay = if (session.distanceMeters > 0.0) {
-        String.format("%.2f", AthlonFormatters.distanceValue(session.distanceMeters, preferences.unitSystem))
+        String.format(Locale.US, "%.2f", AthlonFormatters.distanceValue(session.distanceMeters, preferences.unitSystem))
     } else ""
     var distanceInput by remember { mutableStateOf(initialDistDisplay) }
     var rpe by remember { mutableFloatStateOf(7f) }
@@ -877,7 +879,8 @@ private fun SaveActivityDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val parsed = distanceInput.replace(",", ".").toDoubleOrNull()
+                    val parsed = distanceInput.trim().replace(",", ".").replace("\u066B", ".")
+                        .toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
                     val distMeters = parsed?.let {
                         if (preferences.unitSystem.isMetric) it * 1000.0 else it * 1609.344
                     }
