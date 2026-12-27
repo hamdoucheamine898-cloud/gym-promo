@@ -1,82 +1,28 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym-app — Main</title>
-  <style>
-    :root { --glass: rgba(18, 12, 34, 0.72); --border: rgba(255,255,255,0.16); --text: #fff; --muted: #d8cbe8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body {
-      min-height: 100vh; color: var(--text); padding: 18px 14px 92px;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(236, 72, 153, 0.45), transparent 42%),
-        radial-gradient(circle at 88% 25%, rgba(249, 115, 22, 0.45), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.55), transparent 50%),
-        #120824;
-    }
-    .wrap { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(16px);
-      border-radius: 22px; padding: 18px; display: grid; gap: 12px; text-align: center;
-    }
-    h1 { font-size: 28px; font-weight: 900; }
-    .bar { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #ec4899, #a855f7, #f97316); position: relative; margin: 6px 0; }
-    .bar::before, .bar::after { content: ""; position: absolute; top: -8px; width: 12px; height: 26px; border-radius: 4px; background: #f472b6; }
-    .bar::before { left: 10%; } .bar::after { right: 10%; }
-    .btn { display: block; width: 100%; padding: 13px; border-radius: 14px; text-decoration: none; border: none; font-weight: 800; font-size: 15px; cursor: pointer; color: #fff; }
-    .btn-pink { background: linear-gradient(90deg, #ec4899, #db2777); }
-    .btn-orange { background: linear-gradient(90deg, #f97316, #ea580c); }
-    input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(10, 6, 22, 0.75); color: #fff; font-size: 14px; }
-    .msg { color: #fde047; font-weight: 700; font-size: 13px; min-height: 18px; }
-    .sub { color: var(--muted); font-size: 12px; }
-    .bottom-nav {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: min(460px, calc(100% - 20px)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: rgba(18, 10, 36, 0.88); border: 1px solid var(--border); backdrop-filter: blur(18px);
-      border-radius: 18px; padding: 8px;
-    }
-    .nav-item { text-decoration: none; color: var(--muted); text-align: center; padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700; }
-    .nav-item.active { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym-app | الرئيسية</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap"><style>@keyframes sky{to{background-position:0 200%}}@keyframes rain{to{background-position:200% 0}}@keyframes drift{50%{transform:translate(60px,80px) scale(1.35)}}@keyframes flow{to{background-position:150% 0}}@keyframes up{from{opacity:0;transform:translateY(28px)}}@keyframes lift{50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}input::placeholder{color:#E6DEFF}option{color:#000}@media (prefers-reduced-motion:reduce){*{animation:none!important}}body{margin:0}a{color:#67E8F9}a:hover{color:#fff}</style>
+<style>body{background:#160A3A}input::placeholder{color:#E6DEFF}</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <h1>كل تكرار محسوب.</h1>
-      <div class="bar"></div>
-      <a class="btn btn-pink" href="#book">احجز نسختك الآن</a>
-      <a class="btn btn-orange" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">جرب النسخة التجريبية</a>
-    </section>
-
-    <section class="card" id="book">
-      <form id="f" style="display:grid;gap:10px">
-        <input id="name" type="text" placeholder="الاسم الكامل" required />
-        <input id="email" type="email" placeholder="البريد الإلكتروني" required />
-        <button class="btn btn-pink" type="submit">تأكيد الحجز</button>
-        <div class="msg" id="msg"></div>
-      </form>
-      <div class="sub">AMINE HAMDOUCHE • Gym-app</div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <a class="nav-item active" href="https://gym-promo.vercel.app">الرئيسية</a>
-    <a class="nav-item" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">التطبيق</a>
-    <a class="nav-item" href="https://gym-tools-xi.vercel.app">الأدوات</a>
-  </nav>
-
-  <script>
-    document.getElementById('f').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const n = document.getElementById('name').value.trim();
-      const em = document.getElementById('email').value.trim();
-      const list = JSON.parse(localStorage.getItem('gym_bookings') || '[]');
-      list.push({ name: n, email: em, date: new Date().toISOString() });
-      localStorage.setItem('gym_bookings', JSON.stringify(list));
-      document.getElementById('msg').textContent = `تم تسجيل حجزك يا ${n}!`;
-      e.target.reset();
-    });
-  </script>
+<div dir="rtl" style="min-height:100vh;box-sizing:border-box;padding:20px 16px 12px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/100% 200%;animation:sky 10s linear infinite;color:#fff;font-family:Alexandria,sans-serif">
+<div aria-hidden="true" style="position:absolute;left:190px;top:-40px;width:190px;height:190px;border-radius:50%;background:#22E584;filter:blur(30px);opacity:.6;animation:drift 10s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:60px;top:300px;width:190px;height:190px;border-radius:50%;background:#FFE600;filter:blur(30px);opacity:.6;animation:drift 12s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:-60px;top:-30px;width:230px;height:230px;border-radius:50%;background:#FF2E93;filter:blur(28px);opacity:.75;animation:drift 7s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:220px;top:130px;width:220px;height:220px;border-radius:50%;background:#00C2FF;filter:blur(28px);opacity:.75;animation:drift 9s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:-80px;top:420px;width:250px;height:250px;border-radius:50%;background:#FF8A00;filter:blur(28px);opacity:.75;animation:drift 11s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:190px;top:620px;width:230px;height:230px;border-radius:50%;background:#8B2CFF;filter:blur(28px);opacity:.75;animation:drift 8s ease-in-out infinite reverse"></div><div style="position:relative;width:100%;max-width:440px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:12px">
+<div dir="ltr" style="font-weight:800;font-size:18px;text-align:right">Gym-app</div>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-size:34px;line-height:1.45;font-weight:800;background:linear-gradient(90deg,#FFD23F,#FF9CCB,#C4B5FD,#67E8F9,#86EFAC,#FDBA74,#FFD23F) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite">كل تكرار<br>محسوب.</h1>
+<p style="margin:0;font-size:14px;line-height:1.9">سجّل تمرينك، التزم بعاداتك، وشاهد قوتك تكبر أسبوعاً بعد أسبوع.</p>
+<svg viewBox="0 0 320 80" width="100%" height="80" aria-hidden="true" style="flex:none;animation:lift 2.2s ease-in-out infinite"><rect x="4" y="37" width="312" height="6" rx="3" fill="#fff"/><rect x="62" y="18.0" width="13" height="44" rx="4" fill="#fff"/><rect x="245" y="18.0" width="13" height="44" rx="4" fill="#fff"/><rect x="46" y="9.0" width="13" height="62" rx="4" fill="#FFD23F"/><rect x="261" y="9.0" width="13" height="62" rx="4" fill="#FFD23F"/><rect x="30" y="3.0" width="13" height="74" rx="4" fill="#FF5A5F"/><rect x="277" y="3.0" width="13" height="74" rx="4" fill="#FF5A5F"/></svg>
+<button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احجز نسختك الآن</button><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">جرّب النسخة التجريبية</button></div>
+<div style="display:flex;gap:12px;align-items:center;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:18px;padding:10px 14px"><span style="width:8px;height:36px;border-radius:4px;background:#67E8F9"></span><div><div style="font-weight:700;font-size:15px">سجّل تمارينك</div><div style="font-size:12px;color:#E6DEFF;line-height:1.8">الأوزان والجولات والتكرارات</div></div></div><div style="display:flex;gap:12px;align-items:center;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:18px;padding:10px 14px"><span style="width:8px;height:36px;border-radius:4px;background:#FF4D9D"></span><div><div style="font-weight:700;font-size:15px">تابع عاداتك</div><div style="font-size:12px;color:#E6DEFF;line-height:1.8">الماء والنوم والتغذية</div></div></div><div style="display:flex;gap:12px;align-items:center;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:18px;padding:10px 14px"><span style="width:8px;height:36px;border-radius:4px;background:#FFD23F"></span><div><div style="font-weight:700;font-size:15px">احسب احتياجك</div><div style="font-size:12px;color:#E6DEFF;line-height:1.8">السعرات والبروتين وكتلة الجسم</div></div></div>
+<div style="font-size:12px;color:#fff;text-align:center">من تطوير AMINE HAMDOUCHE</div>
+<nav style="margin-top:auto;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35)"><a href="index.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff">الرئيسية</a><a href="app.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">التمرين</a><a href="tools.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">الأدوات</a></nav>
+</div></div><script>
+const BOOK=''; // ضع رابط الحجز هنا
+const [book,demo]=document.querySelectorAll('button');
+book.onclick=()=>{if(BOOK)location.href=BOOK};
+demo.onclick=()=>location.href='app.html';
+</script>
 </body>
 </html>
