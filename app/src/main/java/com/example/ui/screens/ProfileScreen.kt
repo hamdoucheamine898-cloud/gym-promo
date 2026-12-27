@@ -358,7 +358,9 @@ fun ProfileScreen(
                                 type = "text/plain"
                                 putExtra(Intent.EXTRA_TEXT, summary)
                             }
-                            context.startActivity(Intent.createChooser(intent, strings.exportData))
+                            runCatching {
+                                context.startActivity(Intent.createChooser(intent, strings.exportData))
+                            }
                         },
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
@@ -461,8 +463,11 @@ private fun EditProfileDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val goal = distGoal.toDoubleOrNull() ?: preferences.weeklyDistanceGoalKm
-                    val sess = sessionsGoal.toIntOrNull() ?: preferences.weeklyWorkoutsGoal
+                    val goal = distGoal.trim().replace(",", ".").replace("\u066B", ".")
+                        .toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 }
+                        ?: preferences.weeklyDistanceGoalKm
+                    val sess = sessionsGoal.trim().toIntOrNull()?.takeIf { it > 0 }
+                        ?: preferences.weeklyWorkoutsGoal
                     onSave(name, bio, goal, sess)
                 }
             ) {

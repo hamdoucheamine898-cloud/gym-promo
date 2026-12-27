@@ -52,6 +52,7 @@ fun SportBadgeIcon(
     modifier: Modifier = Modifier
 ) {
     val accent = AthlonFormatters.sportColor(sportType)
+    val isArabic = com.example.ui.i18n.LocalAthlonStrings.current.isArabic
     Box(
         modifier = modifier
             .size(size)
@@ -61,7 +62,7 @@ fun SportBadgeIcon(
     ) {
         Icon(
             imageVector = sportType.icon,
-            contentDescription = sportType.labelEn,
+            contentDescription = sportType.label(isArabic),
             tint = accent,
             modifier = Modifier.size(size * 0.54f)
         )

@@ -56,7 +56,8 @@ class PreferencesRepository(private val context: Context) {
         context.athlonDataStore.edit { prefs ->
             prefs[Keys.ATHLETE_NAME] = name.trim().ifEmpty { "Athlon Athlete" }
             prefs[Keys.ATHLETE_BIO] = bio.trim()
-            prefs[Keys.WEEKLY_DISTANCE_GOAL_KM] = distanceGoalKm.coerceIn(1.0, 500.0)
+            prefs[Keys.WEEKLY_DISTANCE_GOAL_KM] =
+                if (distanceGoalKm.isFinite()) distanceGoalKm.coerceIn(1.0, 500.0) else 25.0
             prefs[Keys.WEEKLY_WORKOUTS_GOAL] = workoutsGoal.coerceIn(1, 21)
         }
     }

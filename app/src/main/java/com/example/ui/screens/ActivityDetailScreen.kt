@@ -134,7 +134,11 @@ fun ActivityDetailScreen(
                             appendLine("${activity.title} (${sport.label(strings.isArabic)})")
                             if (sport.isDistanceBased) {
                                 appendLine("${strings.distanceLabel}: ${AthlonFormatters.formatDistance(activity.distanceMeters, preferences.unitSystem, strings.isArabic)}")
-                                appendLine("${strings.paceLabel}: ${AthlonFormatters.formatPace(activity.durationSeconds, activity.distanceMeters, preferences.unitSystem, strings.isArabic)}")
+                                if (sport == SportType.RIDE) {
+                                    appendLine("${strings.avgSpeedLabel}: ${AthlonFormatters.formatSpeed(activity.durationSeconds, activity.distanceMeters, preferences.unitSystem, strings.isArabic)}")
+                                } else {
+                                    appendLine("${strings.paceLabel}: ${AthlonFormatters.formatPace(activity.durationSeconds, activity.distanceMeters, preferences.unitSystem, strings.isArabic)}")
+                                }
                             }
                             if (sport.isStrength) {
                                 appendLine("${strings.volumeLabel}: ${AthlonFormatters.formatVolume(activity.totalVolumeKg, preferences.unitSystem, strings.isArabic)}")
@@ -148,7 +152,9 @@ fun ActivityDetailScreen(
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, summary)
                         }
-                        context.startActivity(Intent.createChooser(intent, strings.shareSummary))
+                        runCatching {
+                            context.startActivity(Intent.createChooser(intent, strings.shareSummary))
+                        }
                     },
                     modifier = Modifier.testTag("detail_share_button")
                 ) {

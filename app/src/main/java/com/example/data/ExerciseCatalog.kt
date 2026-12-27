@@ -123,9 +123,9 @@ object ExerciseCatalog {
         return raw.split(";").mapNotNull { token ->
             val parts = token.split(",")
             if (parts.size < 2) return@mapNotNull null
-            val lat = parts[0].toDoubleOrNull() ?: return@mapNotNull null
-            val lon = parts[1].toDoubleOrNull() ?: return@mapNotNull null
-            val alt = parts.getOrNull(2)?.toDoubleOrNull() ?: 0.0
+            val lat = parts[0].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
+            val lon = parts[1].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
+            val alt = parts.getOrNull(2)?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: 0.0
             val ts = parts.getOrNull(3)?.toLongOrNull() ?: 0L
             TrackPoint(lat, lon, alt, ts)
         }

@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -90,6 +90,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
     private var restJob: Job? = null
     private var locationListener: LocationListener? = null
     private var lastLocation: Location? = null
+    private var isSaving = false
 
     val preferences: StateFlow<UserPreferences> = prefsRepository.preferencesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UserPreferences())
@@ -98,7 +99,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val routines: StateFlow<List<RoutineItemUi>> = repository.customRoutines
-        .combine(MutableStateFlow(ExerciseCatalog.builtInRoutines)) { customList, builtIns ->
+        .map { customList ->
             val mappedCustom = customList.map { entity ->
                 val exList = entity.exerciseIdsCsv
                     .split(",")
@@ -115,7 +116,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
                     isCustom = true
                 )
             }
-            mappedCustom + builtIns
+            mappedCustom + ExerciseCatalog.builtInRoutines
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ExerciseCatalog.builtInRoutines)
 
@@ -269,6 +270,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun selectRecordSport(sport: SportType) {
+        if (_activeSession.value.isRunning) return
         _activeSession.update {
             it.copy(
                 selectedSport = sport,
@@ -302,6 +304,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
         _activeSession.update { it.copy(isPaused = true) }
         timerJob?.cancel()
         stopLocationUpdates()
+        lastLocation = null
     }
 
     fun resumeSession(hasLocationPermission: Boolean) {
@@ -401,7 +404,7 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
                             sets = draft.sets.map { set ->
                                 if (set.id == setId) {
                                     set.copy(
-                                        weightKg = weightKg.coerceIn(0.0, 600.0),
+                                        weightKg = if (weightKg.isFinite()) weightKg.coerceIn(0.0, 600.0) else 0.0,
                                         reps = reps.coerceIn(1, 200)
                                     )
                                 } else set
@@ -474,33 +477,21 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
         notes: String,
         savedToast: String
     ) {
+        if (isSaving) return
+        isSaving = true
+        _showSaveDialog.value = false
         val state = _activeSession.value
         val existingActivities = activities.value
         viewModelScope.launch {
-            val durationSec = maxOf(state.elapsedSeconds, 1L)
-            val sport = state.selectedSport
-            val finalDist = manualDistanceMeters ?: state.distanceMeters
+            try {
+                val durationSec = maxOf(state.elapsedSeconds, 1L)
+                val sport = state.selectedSport
+                val rawDist = manualDistanceMeters ?: state.distanceMeters
+                val finalDist = if (rawDist.isFinite()) rawDist.coerceAtLeast(0.0) else 0.0
 
-            val completedSets = if (state.mode == RecordMode.STRENGTH) {
-                val checked = state.exercises.flatMap { draft ->
-                    draft.sets.filter { it.isCompleted }.mapIndexed { idx, s ->
-                        ExerciseSetEntity(
-                            activityId = 0L,
-                            exerciseId = draft.exercise.id,
-                            exerciseNameEn = draft.exercise.nameEn,
-                            exerciseNameAr = draft.exercise.nameAr,
-                            muscleGroupId = draft.exercise.muscleGroup.id,
-                            setOrder = idx + 1,
-                            weightKg = s.weightKg,
-                            reps = s.reps,
-                            isWarmup = s.isWarmup
-                        )
-                    }
-                }
-                // If user logged numbers without tapping checkmarks, save all non-empty sets
-                checked.ifEmpty {
-                    state.exercises.flatMap { draft ->
-                        draft.sets.mapIndexed { idx, s ->
+                val completedSets = if (state.mode == RecordMode.STRENGTH) {
+                    val checked = state.exercises.flatMap { draft ->
+                        draft.sets.filter { it.isCompleted }.mapIndexed { idx, s ->
                             ExerciseSetEntity(
                                 activityId = 0L,
                                 exerciseId = draft.exercise.id,
@@ -514,44 +505,64 @@ class AthlonViewModel(application: Application) : AndroidViewModel(application) 
                             )
                         }
                     }
+                    // If user logged numbers without tapping checkmarks, save all non-empty sets
+                    checked.ifEmpty {
+                        state.exercises.flatMap { draft ->
+                            draft.sets.mapIndexed { idx, s ->
+                                ExerciseSetEntity(
+                                    activityId = 0L,
+                                    exerciseId = draft.exercise.id,
+                                    exerciseNameEn = draft.exercise.nameEn,
+                                    exerciseNameAr = draft.exercise.nameAr,
+                                    muscleGroupId = draft.exercise.muscleGroup.id,
+                                    setOrder = idx + 1,
+                                    weightKg = s.weightKg,
+                                    reps = s.reps,
+                                    isWarmup = s.isWarmup
+                                )
+                            }
+                        }
+                    }
+                } else emptyList()
+
+                val totalVolume = completedSets.sumOf { s ->
+                    val effWeight = if (s.weightKg > 0.0) s.weightKg else 0.0
+                    effWeight * s.reps
                 }
-            } else emptyList()
 
-            val totalVolume = completedSets.sumOf { s ->
-                val effWeight = if (s.weightKg > 0.0) s.weightKg else 0.0
-                effWeight * s.reps
+                // Detect PR vs previous local records
+                val prevLongest = existingActivities
+                    .filter { it.activity.sportTypeId == sport.id }
+                    .maxOfOrNull { it.activity.distanceMeters } ?: 0.0
+                val prevTopVol = existingActivities
+                    .maxOfOrNull { it.activity.totalVolumeKg } ?: 0.0
+                val isPr = (sport.isDistanceBased && finalDist > 500.0 && prevLongest > 0.0 && finalDist > prevLongest) ||
+                    (sport.isStrength && totalVolume > 0.0 && prevTopVol > 0.0 && totalVolume > prevTopVol)
+
+                val calories = AthlonRepository.estimateCalories(sport, durationSec, finalDist)
+                val entity = ActivityEntity(
+                    title = title.trim().ifEmpty { sport.label(preferences.value.language.isArabic) },
+                    sportTypeId = sport.id,
+                    startTimeMs = if (state.startedAtMs > 0L) state.startedAtMs else System.currentTimeMillis(),
+                    durationSeconds = durationSec,
+                    distanceMeters = if (sport.isDistanceBased) finalDist else 0.0,
+                    elevationGainMeters = state.elevationGainMeters,
+                    calories = calories,
+                    totalVolumeKg = totalVolume,
+                    totalSets = completedSets.size,
+                    rpe = rpe.coerceIn(1, 10),
+                    notes = notes.trim(),
+                    hasPersonalRecord = isPr,
+                    routeSerialized = ExerciseCatalog.serializeRoute(state.trackPoints)
+                )
+                val savedId = repository.saveActivity(entity, completedSets)
+                discardSession()
+                _snackbarMessage.value = savedToast
+                _currentTab.value = AthlonTab.FEED
+                _selectedActivityId.value = savedId
+            } finally {
+                isSaving = false
             }
-
-            // Detect PR vs previous local records
-            val prevLongest = existingActivities
-                .filter { it.activity.sportTypeId == sport.id }
-                .maxOfOrNull { it.activity.distanceMeters } ?: 0.0
-            val prevTopVol = existingActivities
-                .maxOfOrNull { it.activity.totalVolumeKg } ?: 0.0
-            val isPr = (sport.isDistanceBased && finalDist > 500.0 && prevLongest > 0.0 && finalDist > prevLongest) ||
-                (sport.isStrength && totalVolume > 0.0 && prevTopVol > 0.0 && totalVolume > prevTopVol)
-
-            val calories = AthlonRepository.estimateCalories(sport, durationSec, finalDist)
-            val entity = ActivityEntity(
-                title = title.trim().ifEmpty { sport.label(preferences.value.language.isArabic) },
-                sportTypeId = sport.id,
-                startTimeMs = if (state.startedAtMs > 0L) state.startedAtMs else System.currentTimeMillis(),
-                durationSeconds = durationSec,
-                distanceMeters = if (sport.isDistanceBased) finalDist else 0.0,
-                elevationGainMeters = state.elevationGainMeters,
-                calories = calories,
-                totalVolumeKg = totalVolume,
-                totalSets = completedSets.size,
-                rpe = rpe.coerceIn(1, 10),
-                notes = notes.trim(),
-                hasPersonalRecord = isPr,
-                routeSerialized = ExerciseCatalog.serializeRoute(state.trackPoints)
-            )
-            val savedId = repository.saveActivity(entity, completedSets)
-            discardSession()
-            _snackbarMessage.value = savedToast
-            _currentTab.value = AthlonTab.FEED
-            _selectedActivityId.value = savedId
         }
     }
 
