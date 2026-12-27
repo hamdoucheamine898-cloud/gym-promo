@@ -21,10 +21,26 @@
         radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14), transparent 50%),
         var(--bg);
       color: var(--text);
-      padding: 24px 16px 60px;
+      padding: 18px 16px 60px;
       overflow-x: hidden;
     }
     .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
+
+    /* شريط التنقل الموحد */
+    .top-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); border-radius: 16px; padding: 10px;
+    }
+    .nav-link {
+      flex: 1; min-width: 95px; text-align: center; text-decoration: none;
+      padding: 10px 12px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      color: var(--text); background: rgba(255,255,255,0.04); border: 1px solid transparent;
+    }
+    .nav-link.active {
+      background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.35);
+    }
+
     .hero, .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -47,57 +63,59 @@
     .btn {
       text-decoration: none; padding: 13px 18px; border-radius: 14px;
       font-weight: 700; font-size: 15px; border: 1px solid var(--border);
-      color: var(--text); background: rgba(255,255,255,0.04);
+      color: var(--text); background: rgba(255,255,255,0.04); cursor: pointer;
     }
     .btn.primary { background: var(--accent); color: #052e16; border-color: transparent; }
 
     /* شريط الصور الرياضية المتحركة */
     .reel-box { overflow: hidden; padding: 14px; }
     .reel-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
+      display: flex; gap: 12px; width: max-content;
       animation: slideReel 20s linear infinite;
     }
     .reel-track:hover { animation-play-state: paused; }
     .reel-item {
-      position: relative;
-      width: 270px;
-      height: 148px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      background: #0d1610;
+      position: relative; width: 270px; height: 148px;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); flex-shrink: 0; background: #0d1610;
     }
     .reel-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(35%) contrast(1.08);
-      display: block;
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(35%) contrast(1.08); display: block;
     }
     .reel-caption {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      padding: 10px 12px;
+      position: absolute; inset-inline: 0; bottom: 0; padding: 10px 12px;
       background: linear-gradient(to top, rgba(7, 11, 8, 0.92), transparent);
-      color: #f3f6f4;
-      font-weight: 700;
-      font-size: 14px;
+      color: #f3f6f4; font-weight: 700; font-size: 14px;
     }
     @keyframes slideReel {
       0% { transform: translateX(0); }
       100% { transform: translateX(50%); }
     }
 
+    /* نموذج الحجز */
+    .booking-form { display: grid; gap: 10px; margin-top: 4px; }
+    .booking-form input {
+      width: 100%; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(8, 14, 10, 0.85);
+      color: var(--text); font-size: 15px; outline: none;
+    }
+    .booking-form input:focus { border-color: var(--accent); }
+    .form-msg {
+      min-height: 20px; font-size: 14px; font-weight: 700; color: #86efac;
+    }
     .grid { display: grid; gap: 14px; }
-    .price-list { display: grid; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .price-list { display: grid; gap: 8px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
   <main class="wrap">
+    <nav class="top-nav" aria-label="التنقل بين صفحات Gym-app">
+      <a class="nav-link active" href="https://gym-promo.vercel.app">الرئيسية (Promo)</a>
+      <a class="nav-link" href="https://hamdoucheamine898-cloud.github.io/Gym-app./" target="_blank" rel="noopener">التطبيق (MVP)</a>
+      <a class="nav-link" href="https://gym-tools-xi.vercel.app" target="_blank" rel="noopener">الأدوات (Tools)</a>
+    </nav>
+
     <section class="hero">
       <span class="badge">Gym-app • Promo v2</span>
       <h1>تطبيق Gym-app</h1>
@@ -105,6 +123,7 @@
       <div class="actions">
         <a class="btn primary" href="#booking">احجز نسختك الآن</a>
         <a class="btn" href="https://hamdoucheamine898-cloud.github.io/Gym-app./" target="_blank" rel="noopener">النسخة التجريبية</a>
+        <a class="btn" href="https://gym-tools-xi.vercel.app" target="_blank" rel="noopener">أدوات الجيم</a>
       </div>
     </section>
 
@@ -122,7 +141,6 @@
           <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="لياقة وتحمل" />
           <div class="reel-caption">لياقة وتحمل</div>
         </div>
-        <!-- تكرار لضمان استمرارية الحركة بسلاسة -->
         <div class="reel-item">
           <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=70" alt="Squat قوة وأرجل" />
           <div class="reel-caption">Squat • قوة وأرجل</div>
@@ -151,14 +169,44 @@
         <h2>مجتمع رياضي</h2>
         <p>شارك إنجازاتك وتنافس بإيجابية مع متدربين يشاركونك نفس الهدف.</p>
       </article>
+
       <article class="card" id="booking">
-        <h2>النسخة التجريبية مقابل الحجز</h2>
+        <h2>احجز نسختك الآن</h2>
         <div class="price-list">
           <div>• النسخة التجريبية (مجانية): تجربة التسجيل والحفظ المحلي.</div>
           <div>• الحجز المبكر: أولوية الوصول للتحديثات الكاملة والمزايا الإضافية.</div>
         </div>
+        <form class="booking-form" id="bookingForm">
+          <input type="text" id="fullName" placeholder="الاسم الكامل" required />
+          <input type="email" id="email" placeholder="البريد الإلكتروني (example@mail.com)" required />
+          <button type="submit" class="btn primary">تأكيد الحجز</button>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
       </article>
     </section>
   </main>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!name || !email) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'يرجى إدخال الاسم والبريد الإلكتروني.';
+        return;
+      }
+      const list = JSON.parse(localStorage.getItem('gym_bookings') || '[]');
+      list.push({ name, email, date: new Date().toISOString() });
+      localStorage.setItem('gym_bookings', JSON.stringify(list));
+
+      msg.style.color = '#86efac';
+      msg.textContent = `تم تسجيل حجزك بنجاح يا ${name}! سنراسلك على ${email}.`;
+      form.reset();
+    });
+  </script>
 </body>
 </html>
