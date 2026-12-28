@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/app.html",
+      "destination": "https://hamdoucheamine898-cloud.github.io/Gym-app./",
+      "permanent": false
+    },
+    {
+      "source": "/tools.html",
+      "destination": "https://gym-tools-xi.vercel.app/",
+      "permanent": false
+    }
+  ]
+}
